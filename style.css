@@ -1,0 +1,383 @@
+/* =========================================
+   VARIABLES DE COLOR (Identidad iCare Premium)
+   ========================================= */
+   :root {
+    --bg-dark: #0a0b10;
+    --bg-darker: #050608;
+    --bg-card: #12141d;
+    --text-main: #f0f0f0;
+    --text-muted: #a0a4b8;
+    
+    /* Colores extraídos de uniformes y logo */
+    --neon-pink: #ff107a;
+    --neon-green: #ccff00;
+    --pastel-purple: #a881ff;
+    --vibrant-blue: #0055ff;
+    
+    /* Variables para Efecto Cristal (Premium Apple) */
+    --glass-bg: rgba(20, 22, 35, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   RESETEO Y FUENTES
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    /* Poppins es perfecta para lectura limpia, como pediste */
+    font-family: 'Poppins', sans-serif; 
+}
+
+/* =========================================
+   TIPOGRAFÍA GLOBAL (Montserrat para Fuerza)
+   ========================================= */
+h1, h2, h3, .nav-links a, .btn-primary, .logo { 
+    font-family: 'Montserrat', sans-serif; 
+    text-transform: uppercase; 
+}
+
+.text-neon-pink { color: var(--neon-pink); text-shadow: 0 0 10px rgba(255,16,122,0.4); }
+.text-neon-green { color: var(--neon-green); text-shadow: 0 0 10px rgba(204,255,0,0.4); }
+.text-pastel-purple { color: var(--pastel-purple); text-shadow: 0 0 10px rgba(168,129,255,0.4); }
+
+.divider { width: 60px; height: 4px; background: var(--neon-pink); margin: 15px auto; border-radius: 2px; box-shadow: 0 0 8px var(--neon-pink); }
+.divider.bg-green { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+.divider.bg-purple { background: var(--pastel-purple); box-shadow: 0 0 8px var(--pastel-purple); }
+
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 { font-size: 2.8rem; letter-spacing: 2px; font-weight: 900;}
+.section-subtitle { color: var(--text-muted); font-size: 1.1rem; margin-top: 10px; font-family: 'Poppins', sans-serif;}
+
+.mt-4 { margin-top: 2rem; }
+.w-100 { width: 100%; }
+
+/* Clases Base para Cristal (Glassmorphism Limpio) */
+.glass-card {
+    background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+}
+
+/* =========================================
+   NAVEGACIÓN (Menú Flotante)
+   ========================================= */
+nav {
+    position: fixed; top: 0; width: 100%; padding: 20px 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100; transition: all 0.4s ease;
+}
+nav.scrolled {
+    background: rgba(5, 6, 8, 0.85); backdrop-filter: blur(15px);
+    padding: 12px 50px; border-bottom: 1px solid var(--glass-border); box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.5rem; letter-spacing: 1px; }
+.logo-icon { font-size: 1.8rem; }
+.logo-highlight { color: var(--pastel-purple); }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--neon-green); }
+.nav-btn {
+    background: transparent; border: 2px solid var(--pastel-purple); color: var(--pastel-purple);
+    padding: 8px 24px; font-weight: bold; border-radius: 25px; cursor: pointer; transition: all 0.3s; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--pastel-purple); color: #fff; box-shadow: 0 0 15px var(--pastel-purple); transform: scale(1.05); }
+
+/* =========================================
+   HERO (Portada)
+   ========================================= */
+.hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    position: relative; text-align: center;
+    background: url('images/hero-bg.jpg') center/cover no-repeat;
+}
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(5,6,8,0.4) 0%, rgba(5,6,8,0.98) 100%);
+}
+.hero-content {
+    position: relative; z-index: 10; max-width: 1000px; padding: 0 20px;
+    opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+.hero-content.visible { opacity: 1; transform: translateY(0); }
+.hero-subtitle { color: var(--neon-green); font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 15px; text-shadow: 0 0 8px rgba(204,255,0,0.4);}
+.hero-title { font-size: 5rem; font-weight: 900; line-height: 1.05; margin-bottom: 25px; text-shadow: 0 10px 20px rgba(0,0,0,0.9); }
+.hero-slogan { font-size: 1.5rem; color: #ddd; font-style: italic; margin-bottom: 50px; font-weight: 300; font-family: 'Poppins', sans-serif; }
+
+.btn-primary {
+    display: inline-block; text-decoration: none;
+    background: var(--neon-pink); color: #fff; border: none; padding: 18px 45px;
+    font-size: 1.1rem; font-weight: bold; letter-spacing: 2px;
+    border-radius: 35px; cursor: pointer; box-shadow: 0 0 25px rgba(255,16,122,0.5);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.btn-primary:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 40px rgba(255,16,122,0.8); }
+.btn-primary .arrow { display: inline-block; margin-left: 10px; transition: transform 0.3s; }
+.btn-primary:hover .arrow { transform: translateY(4px); }
+
+/* Padding global para las secciones nuevas */
+section { padding: 100px 5%; }
+
+/* =========================================
+   ADN (Tarjetas limpias PNL con Efecto Neón y Estrellas)
+   ========================================= */
+.filosofia-sec { background: var(--bg-darker); }
+.filosofia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto; }
+
+.clean-card { 
+    position: relative; padding: 50px 40px; text-align: center; 
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); 
+    overflow: hidden; z-index: 1;
+}
+
+/* Efectos de Brillo Neón en Hover por Color */
+.clean-card.card-pink:hover { border-color: var(--neon-pink); box-shadow: 0 0 35px rgba(255,16,122,0.3), inset 0 0 20px rgba(255,16,122,0.1); transform: translateY(-10px); }
+.clean-card.card-green:hover { border-color: var(--neon-green); box-shadow: 0 0 35px rgba(204,255,0,0.3), inset 0 0 20px rgba(204,255,0,0.1); transform: translateY(-10px); }
+.clean-card.card-purple:hover { border-color: var(--pastel-purple); box-shadow: 0 0 35px rgba(168,129,255,0.3), inset 0 0 20px rgba(168,129,255,0.1); transform: translateY(-10px); }
+
+/* Íconos Tecnológicos con FontAwesome */
+.card-icon { font-size: 3.5rem; margin-bottom: 25px; transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card-pink .card-icon { color: var(--neon-pink); filter: drop-shadow(0 0 15px rgba(255,16,122,0.6)); }
+.card-green .card-icon { color: var(--neon-green); filter: drop-shadow(0 0 15px rgba(204,255,0,0.6)); }
+.card-purple .card-icon { color: var(--pastel-purple); filter: drop-shadow(0 0 15px rgba(168,129,255,0.6)); }
+
+.clean-card:hover .card-icon { transform: scale(1.15) translateY(-5px); }
+
+/* Estela de luz difuminada (Efecto Estrellas y Nebulosa) */
+.card-glow {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; z-index: -1; opacity: 0;
+    transition: opacity 0.5s; filter: blur(6px);
+}
+.glow-pink { background-image: radial-gradient(circle at 20% 30%, rgba(255,16,122,0.3) 0%, transparent 20%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2) 0%, transparent 15%); }
+.glow-green { background-image: radial-gradient(circle at 20% 30%, rgba(204,255,0,0.3) 0%, transparent 20%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2) 0%, transparent 15%); }
+.glow-purple { background-image: radial-gradient(circle at 20% 30%, rgba(168,129,255,0.3) 0%, transparent 20%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2) 0%, transparent 15%); }
+
+.clean-card:hover .card-glow { opacity: 1; animation: floatStars 4s ease-in-out infinite alternate; }
+
+@keyframes floatStars {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.25) translateY(-15px) rotate(5deg); }
+}
+
+.clean-card h3 { color: var(--text-main); margin-bottom: 15px; font-size: 1.3rem; letter-spacing: 1px;}
+.clean-card p { color: var(--text-muted); line-height: 1.7; font-size: 1rem;}
+
+/* =========================================
+   CUERPO TÉCNICO (Tarjeta Estrella)
+   ========================================= */
+.coaches-sec { background: var(--bg-dark); }
+.coaches-grid { display: flex; justify-content: center; max-width: 1000px; margin: 0 auto; }
+
+.coach-card {
+    background: var(--bg-card); border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--glass-border); position: relative;
+    transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+
+/* Diseño de la Tarjeta Estrella (Más ancha y horizontal en PC) */
+.star-coach {
+    width: 100%; max-width: 850px; display: flex; flex-direction: row; align-items: stretch;
+}
+@media (max-width: 768px) { .star-coach { flex-direction: column; } }
+
+.coach-card.femenil-border:hover { border-color: var(--neon-pink); box-shadow: 0 10px 40px rgba(255,16,122,0.3); transform: translateY(-10px); }
+
+/* Contenedor de la Imagen con efecto Zoom en Hover */
+.coach-img-container {
+    width: 45%; overflow: hidden; border-right: 1px solid var(--glass-border);
+    flex-shrink: 0; background: #000; position: relative;
+}
+@media (max-width: 768px) { .coach-img-container { width: 100%; height: 400px; border-right: none; border-bottom: 1px solid var(--glass-border); } }
+
+.coach-img-container img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.coach-card:hover .coach-img-container img {
+    transform: scale(1.15); /* Efecto de zoom ampliado para que sea más notable */
+}
+
+/* Panel de Información */
+.coach-info { padding: 45px; text-align: left; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+.coach-info h3 { font-size: 2.2rem; margin-bottom: 5px; color: var(--text-main); }
+.coach-role { color: var(--neon-pink); font-weight: 700; font-size: 1rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; font-family: 'Poppins', sans-serif; text-shadow: 0 0 10px rgba(255,16,122,0.4); }
+.coach-desc { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; }
+
+/* =========================================
+   PROGRAMAS (Cajas Horizontales Futuristas)
+   ========================================= */
+.programs-sec { background: var(--bg-darker); }
+.programs-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+.program-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-card); border-radius: 16px;
+    padding: 30px 40px; transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative; z-index: 1; border: 1px solid var(--glass-border);
+}
+
+/* Efecto Hover: Estela de luz en movimiento continuo */
+.program-row::before {
+    content: ''; position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px; /* Sobresale un poco */
+    z-index: -1; border-radius: 18px; opacity: 0;
+    transition: opacity 0.4s; filter: blur(3px); /* Blur más controlado */
+}
+
+/* Generador de Rayos Láser (Gradiente que fluye) */
+.program-row.border-pink::before {
+    background: linear-gradient(90deg, transparent, var(--neon-pink), transparent, var(--neon-pink), transparent);
+    background-size: 300% 100%;
+}
+.program-row.border-blue::before {
+    background: linear-gradient(90deg, transparent, var(--vibrant-blue), transparent, var(--vibrant-blue), transparent);
+    background-size: 300% 100%;
+}
+
+.program-row:hover { transform: scale(1.02); border-color: transparent; }
+.program-row:hover::before {
+    opacity: 0.5; /* Intensidad bajada al 50% */
+    animation: flowLaser 1.5s linear infinite; /* Movimiento perpetuo */
+}
+
+@keyframes flowLaser {
+    0% { background-position: 100% 0%; }
+    100% { background-position: 0% 0%; }
+}
+
+.program-icon { font-size: 2rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.03); }
+.border-pink .program-icon { color: var(--neon-pink); }
+.border-blue .program-icon { color: var(--vibrant-blue); }
+
+.program-details { flex-grow: 1; padding: 0 30px; }
+.program-details h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.program-details p { color: var(--text-muted); font-size: 0.95rem; }
+
+.program-meta { margin-right: 30px; display: flex; flex-direction: column; gap: 5px; align-items: center; text-align: center;}
+.badge { padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-family: 'Poppins', sans-serif;}
+.badge-pink { background: rgba(255,16,122,0.1); color: var(--neon-pink); border: 1px solid rgba(255,16,122,0.3); }
+.badge-blue { background: rgba(0,85,255,0.1); color: #4d88ff; border: 1px solid rgba(0,85,255,0.3); }
+.badge-new { background: var(--neon-green); color: #000; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 900; vertical-align: top; margin-left: 10px;}
+
+.btn-outline {
+    display: inline-flex; justify-content: center; align-items: center; text-align: center; line-height: 1.3; padding: 10px 24px; border-radius: 25px; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; transition: all 0.3s;
+}
+.btn-outline.pink { border: 2px solid var(--neon-pink); color: var(--neon-pink); }
+.btn-outline.pink:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px rgba(255,16,122,0.5); }
+.btn-outline.blue { border: 2px solid var(--vibrant-blue); color: var(--vibrant-blue); }
+.btn-outline.blue:hover { background: var(--vibrant-blue); color: #fff; box-shadow: 0 0 15px rgba(0,85,255,0.5); }
+
+/* =========================================
+   FAQ (Acordeones Minimalistas)
+   ========================================= */
+.faq-sec { background: var(--bg-dark); }
+.faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+.faq-item { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 12px; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s;}
+.faq-item.active { border-color: var(--neon-pink); box-shadow: 0 5px 20px rgba(255,16,122,0.1); }
+
+.faq-question {
+    width: 100%; background: transparent; border: none; padding: 25px 30px; display: flex; justify-content: space-between; align-items: center;
+    color: var(--text-main); font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 600; text-align: left; cursor: pointer; transition: color 0.3s;
+}
+.faq-question:hover { color: var(--neon-pink); }
+.faq-question i { color: var(--neon-pink); transition: transform 0.4s; font-size: 1.2rem; }
+.faq-item.active .faq-question i { transform: rotate(45deg); }
+
+.faq-answer {
+    max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); background: rgba(0,0,0,0.2);
+}
+.faq-answer p { padding: 0 30px 25px; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
+
+/* =========================================
+   CONTACTO (Módulos Glassmorphism & Mapa)
+   ========================================= */
+.contacto-sec { background: var(--bg-darker); }
+.contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto; }
+
+/* Columna Izquierda: Mapa y RRSS */
+.info-panel { padding: 40px; }
+.info-panel h3 { font-size: clamp(1.1rem, 3vw, 1.5rem); margin-bottom: 25px; color: var(--text-main); white-space: nowrap; }
+/* Magia CSS para hacer el mapa de Google "Modo Oscuro" */
+.map-container { overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+
+.contact-links { display: flex; flex-direction: column; gap: 15px; }
+.contact-btn {
+    display: flex; align-items: center; gap: 15px; padding: 15px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px;
+    color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 1rem; transition: all 0.3s; font-family: 'Poppins', sans-serif;
+}
+.contact-btn i { font-size: 1.5rem; width: 30px; text-align: center; }
+/* Efectos al pasar el mouse por cada red */
+.contact-btn.whatsapp:hover { border-color: #25D366; color: #25D366; background: rgba(37,211,102,0.1); transform: translateX(8px); }
+.contact-btn.facebook:hover { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.1); transform: translateX(8px); }
+.contact-btn.instagram:hover { border-color: #E4405F; color: #E4405F; background: rgba(228,64,95,0.1); transform: translateX(8px); }
+
+/* Columna Derecha: Formulario de Contacto */
+.form-glass-card {
+    background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border);
+    padding: 50px 40px; border-radius: 20px;
+}
+.form-glass-card h3 { font-size: 2rem; margin-bottom: 30px; color: var(--neon-green); }
+.input-group { margin-bottom: 20px; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 16px 20px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: var(--text-main); font-family: 'Poppins', sans-serif; font-size: 1rem; transition: all 0.3s;
+}
+.input-group input:focus, .input-group textarea:focus { 
+    outline: none; border-color: var(--neon-pink); background: rgba(0,0,0,0.5); box-shadow: 0 0 15px rgba(255,16,122,0.2); 
+}
+.input-group textarea { resize: vertical; min-height: 120px; }
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+footer { background: #020203; padding: 60px 20px; text-align: center; border-top: 1px solid #1a1a1a;}
+.footer-logo { color: var(--pastel-purple); letter-spacing: 4px; margin-bottom: 15px; opacity: 0.8;}
+footer p { color: #777;}
+.copyright { margin-top: 40px; color: #444; font-size: 0.85rem; }
+
+/* =========================================
+   ANIMACIONES CORE (Scroll)
+   ========================================= */
+.animate-on-scroll { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* =========================================
+   RESPONSIVIDAD MÓVIL (Correcciones Premium)
+   ========================================= */
+@media (max-width: 900px) {
+    /* Navbar: Ajustar menú en móvil para no desbordar */
+    .nav-links { display: none; }
+    nav { padding: 15px 20px; }
+    nav.scrolled { padding: 10px 20px; }
+    .logo-icon { font-size: 1.5rem; }
+    .logo { font-size: 1.2rem; }
+    .nav-btn { padding: 6px 15px; font-size: 0.8rem; }
+    
+    /* Títulos Hero más pequeños para que no se salgan */
+    .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+    .hero-slogan { font-size: 1.2rem; margin-bottom: 30px; }
+    .hero-subtitle { font-size: 1rem; }
+    
+    /* Secciones más compactas */
+    section { padding: 60px 5%; }
+    .section-header h2 { font-size: 2.2rem; }
+    
+    /* Contacto a 1 sola columna en lugar de 2 */
+    .contacto-grid { grid-template-columns: 1fr; gap: 30px; }
+    
+    /* Ajustes Formulario y Mapa */
+    .form-glass-card { padding: 30px 20px; }
+    .info-panel { padding: 20px 0; }
+    
+    /* Programas Varonil y Femenil (Evitar que se corte) */
+    .program-row { flex-direction: column; text-align: center; gap: 20px; padding: 25px 20px; }
+    .program-meta { margin-right: 0; margin-top: 15px; }
+    .program-details { padding: 0 10px; }
+    
+    /* Ajustar Grid de Filosofía */
+    .filosofia-grid { grid-template-columns: 1fr; }
+    .clean-card { padding: 40px 20px; }
+}
